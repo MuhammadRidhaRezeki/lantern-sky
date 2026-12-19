@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Sky</title>
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js"}}
+</script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="objective" class="glass">
+    <div class="eyebrow" id="mission-name">MORNING POST</div>
+    <div id="objective-text">Thread the golden ring</div>
+    <div id="objective-sub"><span id="ring-count">Ring 1 / 6</span><span id="distance">420 m</span></div>
+    <div class="progress"><i id="progress-fill"></i></div>
+  </div>
+
+  <div id="compass" class="glass"><div id="compass-tape"></div><div id="compass-needle"></div><b id="heading">042°</b></div>
+
+  <div id="score" class="glass"><span>SCORE</span><b id="score-value">0</b><small id="clock">00:00</small></div>
+
+  <div id="speed-gauge" class="gauge glass">
+    <span class="gauge-label">AIRSPEED</span><b id="speed">118</b><small>knots</small>
+    <div class="tape"><i id="speed-fill"></i></div>
+    <em id="throttle-label">THROTTLE 68%</em>
+  </div>
+
+  <div id="alt-gauge" class="gauge glass">
+    <span class="gauge-label">ALTITUDE</span><b id="altitude">640</b><small>feet</small>
+    <div class="tape alt"><i id="alt-fill"></i></div>
+    <em id="vertical">▲ 240 ft/min</em>
+  </div>
+
+  <div id="ship" class="glass">
+    <div><span>⛽ FUEL</span><div class="bar"><i id="fuel-fill"></i></div><b id="fuel">86%</b></div>
+    <div><span>✦ HULL</span><div class="bar hull"><i id="hull-fill"></i></div><b id="hull">100%</b></div>
+    <div id="cargo-line"><span id="cargo-icon">▣</span><strong id="cargo">Lanterns aboard</strong><small id="wind">Wind NE 8 kt</small></div>
+  </div>
+
+  <div id="map-wrap" class="glass"><canvas id="minimap" width="176" height="176"></canvas><span>SERAI ARCHIPELAGO</span></div>
+  <div id="reticle"><i></i></div>
+  <div id="toast"></div>
+  <div id="hint">Mouse steer &nbsp;·&nbsp; <b>W A S D</b> fly &nbsp;·&nbsp; <b>Shift</b> throttle &nbsp;·&nbsp; <b>Space</b> drop &nbsp;·&nbsp; <b>C</b> camera</div>
+  <div id="vignette"></div>
+</div>
+
+<section id="title">
+  <header>
+    <div class="brand"><span class="brand-mark">✦</span> SERAI AIR POST</div>
+    <div class="title-meta">EST. 1937 &nbsp;·&nbsp; SIX ISLANDS &nbsp;·&nbsp; ONE BRAVE SEAPLANE</div>
+  </header>
+  <div class="title-copy">
+    <div class="kicker">THE EVENING COURIER</div>
+    <h1>Lantern<br><em>Sky</em></h1>
+    <p>Thread golden rings, drop lanterns to harbour villages, mind your fuel — and bring the little seaplane home before dark.</p>
+    <button id="fly-now">✈ &nbsp;Fly now</button>
+    <div class="controls-line"><span><b>Mouse</b> steer</span><span><b>Shift</b> throttle</span><span><b>Space</b> drop cargo</span><span><b>C</b> camera</span></div>
+  </div>
+  <div id="missions"></div>
+  <footer><span id="pilot-record">Pilot record — no sorties yet</span><span>Headphones lovely · M mute · P pause</span></footer>
+</section>
+
+<section id="panel" class="hidden"></section>
+<div id="fade"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
