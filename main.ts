@@ -22,6 +22,14 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Lantern Sky is a night courier flight: lift, drift, and thread the quiet gaps between lit rooftops.
+const LANTERN_SKY_TITLE = 'Lantern Sky';
+const LANTERN_SKY_BRIEF = 'a calm night flight over lantern-lit rooftops';
+function announceLanternSkyHandover(destination: string): void {
+  console.log(`${LANTERN_SKY_TITLE}: handing in ${LANTERN_SKY_BRIEF} -> ${destination}`);
+}
+announceLanternSkyHandover(out);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
